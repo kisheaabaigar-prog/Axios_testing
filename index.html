@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restful Booker — API Tester</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Axios CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <h1 class="logo">restful<strong>booker</strong></h1>
+      <p class="tagline">API Testing Interface</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- AUTH -->
+    <section class="card">
+      <h2>01 — Generate Token</h2>
+      <p class="desc">Required for PUT and DELETE requests.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="auth-username">Username</label>
+          <input type="text" id="auth-username" value="admin" />
+        </div>
+
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" value="password123" />
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="getToken()">Generate Token</button>
+
+      <div id="token-display" class="result-box" style="display:none;">
+        <strong>Token:</strong> <span id="token-value"></span>
+      </div>
+    </section>
+
+    <!-- GET ALL -->
+    <section class="card">
+      <h2>02 — Get All Bookings</h2>
+      <p class="desc">Retrieve all booking IDs.</p>
+
+      <button class="btn btn-get" onclick="getAllBookings()">Fetch Bookings</button>
+
+      <div id="booking-list" class="result-box" style="display:none;"></div>
+    </section>
+
+    <!-- GET ONE -->
+    <section class="card">
+      <h2>03 — Get Booking by ID</h2>
+
+      <div class="field">
+        <label for="get-id">Booking ID</label>
+        <input type="number" id="get-id" placeholder="Enter ID" />
+      </div>
+
+      <button class="btn btn-get" onclick="getBookingById()">Fetch Booking</button>
+
+      <div id="get-result" class="result-box" style="display:none;"></div>
+    </section>
+
+    <!-- CREATE -->
+    <section class="card">
+      <h2>04 — Create Booking</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="create-firstname">First Name</label>
+          <input type="text" id="create-firstname" required />
+        </div>
+
+        <div class="field">
+          <label for="create-lastname">Last Name</label>
+          <input type="text" id="create-lastname" required />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="create-price">Total Price</label>
+          <input type="number" id="create-price" />
+        </div>
+
+        <div class="field">
+          <label for="create-deposit">Deposit Paid</label>
+          <select id="create-deposit">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="create-checkin">Check-in</label>
+          <input type="date" id="create-checkin" />
+        </div>
+
+        <div class="field">
+          <label for="create-checkout">Check-out</label>
+          <input type="date" id="create-checkout" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="create-needs">Additional Needs</label>
+        <input type="text" id="create-needs" />
+      </div>
+
+      <button class="btn btn-post" onclick="createBooking()">Create Booking</button>
+
+      <div id="create-result" class="result-box" style="display:none;"></div>
+    </section>
+
+    <!-- UPDATE -->
+    <section class="card">
+      <h2>05 — Update Booking</h2>
+
+      <div class="field">
+        <label for="update-id">Booking ID</label>
+        <input type="number" id="update-id" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="update-firstname">First Name</label>
+          <input type="text" id="update-firstname" />
+        </div>
+
+        <div class="field">
+          <label for="update-lastname">Last Name</label>
+          <input type="text" id="update-lastname" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="update-price">Total Price</label>
+          <input type="number" id="update-price" />
+        </div>
+
+        <div class="field">
+          <label for="update-deposit">Deposit Paid</label>
+          <select id="update-deposit">
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="update-checkin">Check-in</label>
+          <input type="date" id="update-checkin" />
+        </div>
+
+        <div class="field">
+          <label for="update-checkout">Check-out</label>
+          <input type="date" id="update-checkout" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="update-needs">Additional Needs</label>
+        <input type="text" id="update-needs" />
+      </div>
+
+      <button class="btn btn-put" onclick="updateBooking()">Update Booking</button>
+
+      <div id="update-result" class="result-box" style="display:none;"></div>
+    </section>
+
+    <!-- DELETE -->
+    <section class="card">
+      <h2>06 — Delete Booking</h2>
+
+      <div class="field">
+        <label for="delete-id">Booking ID</label>
+        <input type="number" id="delete-id" />
+      </div>
+
+      <button class="btn btn-delete" onclick="deleteBooking()">Delete Booking</button>
+
+      <div id="delete-result" class="result-box" style="display:none;"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      Restful Booker API —
+      <a href="https://restful-booker.herokuapp.com/" target="_blank">
+        Visit API
+      </a>
+    </p>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/app.js"></script>
+
+</body>
+            </html>
